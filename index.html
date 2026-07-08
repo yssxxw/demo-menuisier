@@ -152,10 +152,17 @@ footer a:hover{color:var(--creme)}
 /* reveal */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
 .reveal.in{opacity:1;transform:none}
+/* la galerie se dévoile par balayage, pièce après pièce */
+.oeuvre img{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.65,0,.2,1),transform .6s ease}
+.oeuvre.in img{clip-path:inset(0 0% 0 0)}
+.galerie .oeuvre:nth-child(2).in img{transition-delay:.12s}
+.galerie .oeuvre:nth-child(3).in img{transition-delay:.08s}
+.galerie .oeuvre:nth-child(4).in img{transition-delay:.16s}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
   .btn,.oeuvre img{transition:none}
+  .oeuvre img{clip-path:none}
 }
 
 /* responsive */
