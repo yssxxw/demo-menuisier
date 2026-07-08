@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Vasseur — Menuiserie & agencement sur mesure à Troyes</title>
+<meta name="description" content="Menuiserie et agencement sur mesure dans l'Aube : cuisines, bibliothèques, dressings, escaliers. Chêne, noyer et frêne travaillés à l'atelier de Troyes. Devis et dessin d'étude gratuits.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231C1712'/%3E%3Crect x='22' y='18' width='14' height='64' rx='3' fill='%237A4A26'/%3E%3Crect x='43' y='18' width='14' height='64' rx='3' fill='%23A0693C'/%3E%3Crect x='64' y='18' width='14' height='64' rx='3' fill='%237A4A26'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#FBF9F4;
+  --blanc:#FFFFFF;
+  --encre:#1C1712;
+  --noyer:#7A4A26;
+  --noyer-clair:#A0693C;
+  --gris:#6E6459;
+  --ligne:rgba(28,23,18,.14);
+  --font-display:"Newsreader",serif;
+  --font-body:"Archivo",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--encre);background:var(--creme);line-height:1.68;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--noyer);color:var(--creme)}
+img{max-width:100%;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--encre);color:var(--creme);padding:10px 18px;z-index:100;font-weight:600}
+.skip:focus{left:12px;top:12px}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--noyer);outline-offset:3px;border-radius:2px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--ligne)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand .nom{font-family:var(--font-display);font-weight:500;font-size:1.4rem;letter-spacing:.01em}
+.brand .metier{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--noyer)}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:.86rem;font-weight:500;color:var(--gris);transition:color .2s}
+.nav-links a:hover{color:var(--encre)}
+.nav-tel{font-weight:700;color:var(--encre)!important;border-bottom:2px solid var(--noyer);padding-bottom:2px}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:22px;height:2px;background:var(--encre);margin:5px 0;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- hero asymétrique ---------- */
+.hero{padding:72px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:end}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--noyer);display:block;margin-bottom:20px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2.5rem,5.2vw,4rem);line-height:1.05;letter-spacing:-.01em;margin-bottom:22px}
+h1 em{font-style:italic;color:var(--noyer)}
+.hero .lead{font-size:1.05rem;color:var(--gris);max-width:46ch;margin-bottom:30px}
+.hero-ctas{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;padding:15px 30px;font-size:.94rem;transition:background .2s,transform .15s;border:none;cursor:pointer;font-family:var(--font-body);background:var(--encre);color:var(--creme)}
+.btn:hover{background:var(--noyer);transform:translateY(-1px)}
+.lien{font-weight:600;color:var(--encre);text-decoration:none;border-bottom:1.5px solid var(--noyer);padding-bottom:2px;font-size:.94rem}
+.lien:hover{color:var(--noyer)}
+.hero-img{aspect-ratio:4/4.4;overflow:hidden;position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img .legende{position:absolute;left:0;bottom:0;background:var(--creme);padding:12px 18px 0 0;font-size:.78rem;color:var(--gris);max-width:75%}
+.hero-img .legende b{color:var(--encre);font-weight:600}
+.hero-bas{display:flex;gap:40px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid var(--ligne);font-size:.85rem;color:var(--gris)}
+.hero-bas b{display:block;font-family:var(--font-display);font-size:1.35rem;font-weight:500;color:var(--encre);font-style:italic}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--noyer);display:block;margin-bottom:12px}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);letter-spacing:-.008em;line-height:1.1;margin-bottom:12px}
+h2 em{font-style:italic}
+.section-head{max-width:600px;margin-bottom:46px}
+.section-head p{color:var(--gris)}
+
+/* réalisations — galerie asymétrique */
+.galerie{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.oeuvre{position:relative;margin:0;overflow:hidden;background:#EFEBE2}
+.oeuvre img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.oeuvre:hover img{transform:scale(1.03)}
+.oeuvre:nth-child(1){grid-column:span 7;aspect-ratio:16/11}
+.oeuvre:nth-child(2){grid-column:span 5;aspect-ratio:4/3.5}
+.oeuvre:nth-child(3){grid-column:span 4;aspect-ratio:3/3.4}
+.oeuvre:nth-child(4){grid-column:span 8;aspect-ratio:16/9.5}
+.oeuvre figcaption{padding:12px 0 0;font-size:.82rem;color:var(--gris);line-height:1.5}
+.oeuvre figcaption b{display:block;font-family:var(--font-display);font-style:italic;font-size:1.02rem;font-weight:500;color:var(--encre)}
+.galerie-note{margin-top:36px;font-size:.88rem;color:var(--gris);max-width:56ch}
+
+/* savoir-faire — liste éditoriale */
+.savoir{background:var(--blanc);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.sf-item{display:grid;grid-template-columns:56px 1fr 1.4fr;gap:26px;padding:34px 0;border-bottom:1px solid var(--ligne);align-items:baseline}
+.sf-item:last-of-type{border-bottom:none}
+.sf-num{font-family:var(--font-display);font-style:italic;font-size:1.5rem;color:var(--noyer)}
+.sf-item h3{font-family:var(--font-display);font-weight:500;font-size:1.5rem;line-height:1.2}
+.sf-item p{font-size:.94rem;color:var(--gris)}
+.sf-item p b{color:var(--encre);font-weight:600}
+
+/* l'atelier */
+.atelier-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.atelier-img{aspect-ratio:4/4.6;overflow:hidden}
+.atelier-img img{width:100%;height:100%;object-fit:cover;display:block}
+.atelier-txt p{color:var(--gris);margin-bottom:16px}
+.atelier-txt p b{color:var(--encre);font-weight:600}
+.contrainte{margin-top:26px;border-left:2.5px solid var(--noyer);padding:6px 0 6px 22px;font-family:var(--font-display);font-style:italic;font-size:1.12rem;line-height:1.5}
+
+/* méthode + avis combinés */
+.deux{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.etapes{list-style:none;counter-reset:e;display:flex;flex-direction:column}
+.etapes li{counter-increment:e;padding:20px 0 20px 44px;position:relative;border-bottom:1px dashed var(--ligne);font-size:.95rem;color:var(--gris)}
+.etapes li:last-child{border-bottom:none}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:20px;width:28px;height:28px;border:1.5px solid var(--noyer);border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-style:italic;color:var(--noyer);font-size:.95rem}
+.etapes b{display:block;color:var(--encre);font-weight:600;margin-bottom:2px}
+.avis-bloc{background:var(--blanc);border:1px solid var(--ligne);padding:34px 32px}
+.avis-bloc .stars{color:var(--noyer-clair);letter-spacing:3px;margin-bottom:14px}
+.avis-bloc blockquote{font-family:var(--font-display);font-style:italic;font-size:1.25rem;line-height:1.5;margin-bottom:14px}
+.avis-bloc .qui{font-size:.84rem;color:var(--gris);font-weight:600}
+.avis-bloc .autres{margin-top:26px;padding-top:22px;border-top:1px solid var(--ligne);font-size:.88rem;color:var(--gris)}
+.avis-bloc .autres b{color:var(--encre)}
+
+/* contact */
+.contact{background:var(--encre);color:var(--creme)}
+.contact .kicker{color:var(--noyer-clair)}
+.contact h2{color:var(--creme)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.contact-info p{color:rgba(251,249,244,.72);margin:12px 0 28px;max-width:380px}
+.info-lines{display:flex;flex-direction:column;gap:13px;font-size:.95rem}
+.info-lines div{display:flex;gap:14px;align-items:baseline}
+.info-lines .k{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,249,244,.5);width:66px;flex:none}
+.info-lines a{font-weight:600;text-decoration:none;color:var(--noyer-clair)}
+.info-lines a:hover{color:var(--creme)}
+form{background:var(--creme);color:var(--encre);padding:36px 32px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:.84rem;font-weight:600;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;border:1.5px solid var(--ligne);font-family:var(--font-body);font-size:.94rem;background:var(--blanc);color:var(--encre)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--noyer);outline-offset:1px;border-color:transparent}
+.field textarea{resize:vertical;min-height:104px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+form .btn{width:100%;justify-content:center}
+form .note{font-size:.78rem;color:var(--gris);text-align:center;margin-top:12px}
+
+/* footer */
+footer{background:var(--encre);color:rgba(251,249,244,.6);padding:0 0 30px;font-size:.88rem}
+footer .sep{border-top:1px solid rgba(251,249,244,.15);margin:0 24px}
+.foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-top:36px;margin-bottom:26px}
+footer .brand .nom{color:var(--creme)}
+footer a{color:rgba(251,249,244,.6);text-decoration:none}
+footer a:hover{color:var(--creme)}
+.foot-legal{border-top:1px solid rgba(251,249,244,.12);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.76rem;color:rgba(251,249,244,.4)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.oeuvre img{transition:none}
+}
+
+/* responsive */
+@media (max-width:920px){
+  .hero-grid,.atelier-grid,.deux,.contact-grid{grid-template-columns:1fr}
+  .oeuvre:nth-child(n){grid-column:span 12;aspect-ratio:4/3}
+  .sf-item{grid-template-columns:40px 1fr;gap:12px 18px}
+  .sf-item p{grid-column:2}
+}
+@media (max-width:640px){
+  .nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--creme);flex-direction:column;gap:0;border-bottom:1px solid var(--ligne);padding:8px 0}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:14px 24px}
+  .burger{display:block}
+  section{padding:60px 0}
+  .hero{padding:48px 0 20px}
+  .form-row{grid-template-columns:1fr}
+  .hero-bas{gap:24px}
+}
+</style>
+</head>
+<body>
+<a href="#realisations" class="skip">Aller au contenu</a>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <span class="nom">Atelier Vasseur</span>
+      <span class="metier">Menuiserie · Troyes</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#savoir-faire">Savoir-faire</a></li>
+      <li><a href="#atelier">L'atelier</a></li>
+      <li><a href="#contact" class="nav-tel">Parler d'un projet</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Menuiserie &amp; agencement sur mesure — Aube</span>
+        <h1>Le bois se travaille <em>lentement</em>. C'est ce qui fait qu'il dure.</h1>
+        <p class="lead">Cuisines, bibliothèques, dressings, escaliers : dessinés avec vous, fabriqués à l'atelier de Troyes en chêne, noyer ou frêne, posés par ceux qui les ont faits.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn">Parler d'un projet</a>
+          <a href="#realisations" class="lien">Voir les réalisations</a>
+        </div>
+      </div>
+      <figure class="hero-img reveal">
+        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=1000&q=80" alt="Fauteuil et mobilier en bois massif dans un intérieur">
+        <figcaption class="legende"><b>Chêne massif, finition huilée</b> — pièce à vivre, agencement complet</figcaption>
+      </figure>
+    </div>
+    <div class="hero-bas reveal">
+      <div><b>Depuis 2011</b>un atelier, deux compagnons</div>
+      <div><b>6 à 10 semaines</b>délai moyen de fabrication</div>
+      <div><b>Chêne · noyer · frêne</b>essences travaillées à l'atelier</div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Réalisations</span>
+      <h2>On montre d'abord. <em>On parle après.</em></h2>
+    </div>
+    <div class="galerie">
+      <figure class="oeuvre reveal">
+        <img src="https://images.unsplash.com/photo-1556910633-5099dc3971e8?w=1100&q=80" alt="Cuisine sur mesure en bois" loading="lazy">
+        <figcaption><b>Cuisine en chêne, façades sans poignées</b>Plan de travail 38 mm, usinage des prises de main dans la masse — Troyes centre, 2026</figcaption>
+      </figure>
+      <figure class="oeuvre reveal">
+        <img src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=900&q=80" alt="Bibliothèque toute hauteur en bois" loading="lazy">
+        <figcaption><b>Bibliothèque toute hauteur</b>Frêne teinté, échelle coulissante en acier brut — maison de maître, Bar-sur-Seine</figcaption>
+      </figure>
+      <figure class="oeuvre reveal">
+        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=900&q=80" alt="Dressing sur mesure en bois clair" loading="lazy">
+        <figcaption><b>Dressing sous combles</b>Chaque caisson épouse la pente du toit — le sur-mesure sert d'abord à ça</figcaption>
+      </figure>
+      <figure class="oeuvre reveal">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1100&q=80" alt="Intérieur avec menuiseries et mobilier bois sur mesure" loading="lazy">
+        <figcaption><b>Séjour, agencement complet</b>Banquette, claustra et meuble TV d'un seul dessin — Saint-Julien-les-Villas</figcaption>
+      </figure>
+    </div>
+    <p class="galerie-note reveal">Chaque pièce est photographiée chez le client, une fois posée et vécue — pas en showroom. Le book complet se feuillette à l'atelier, autour d'un café.</p>
+  </div>
+</section>
+
+<section class="savoir" id="savoir-faire">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Savoir-faire</span>
+      <h2>Trois métiers, un seul établi</h2>
+    </div>
+    <div class="reveal">
+      <div class="sf-item">
+        <span class="sf-num">I.</span>
+        <h3>Agencement sur mesure</h3>
+        <p>Cuisines, bibliothèques, dressings, meubles intégrés. On dessine ensemble, à l'échelle, avant de couper quoi que ce soit — <b>le plan est validé de votre main</b> sur le dessin d'étude. C'est lui qui fait foi, pas une promesse orale.</p>
+      </div>
+      <div class="sf-item">
+        <span class="sf-num">II.</span>
+        <h3>Menuiserie intérieure</h3>
+        <p>Portes, escaliers, parquets, verrières bois. Dans l'ancien — et Troyes en est plein — <b>rien n'est d'équerre</b> : chaque pièce est relevée sur place, gabarits à l'appui, avant fabrication.</p>
+      </div>
+      <div class="sf-item">
+        <span class="sf-num">III.</span>
+        <h3>Restauration &amp; ébénisterie</h3>
+        <p>Meubles de famille, boiseries anciennes, pans de bois. On répare <b>à l'identique quand c'est possible, honnêtement quand ça ne l'est pas</b> — et on vous le dit avant le devis, pas après.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atelier">
+  <div class="container atelier-grid">
+    <figure class="atelier-img reveal">
+      <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=900&q=80" alt="Outils de menuisier sur l'établi" loading="lazy">
+    </figure>
+    <div class="atelier-txt reveal">
+      <span class="kicker">L'atelier</span>
+      <h2>Zone industrielle de Torvilliers, 240 m²</h2>
+      <p>Deux compagnons, un parc machines complet — scie à format, dégauchisseuse-raboteuse, toupie — et un séchoir où le bois attend son taux d'humidité avant d'être touché. <b>Le sur-mesure commence par la patience.</b></p>
+      <p>Les essences viennent de scieries du Grand Est en priorité ; le chêne de l'Aube quand les sections le permettent. Les chutes partent en bois de chauffe chez les clients qui le demandent — rien ne se jette vraiment dans un atelier.</p>
+      <p class="contrainte">« On ne prend que quatre chantiers d'agencement en parallèle. Au-delà, la qualité baisse — on préfère annoncer un délai que le faire subir. »</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container deux">
+    <div class="reveal">
+      <span class="kicker">Comment ça se passe</span>
+      <h2>Du croquis à la pose</h2>
+      <ul class="etapes" style="margin-top:26px">
+        <li><b>La visite</b>On se déplace, on mesure, on écoute. Comptez une heure — c'est là que les bonnes idées sortent, souvent les vôtres.</li>
+        <li><b>Le dessin d'étude et le devis</b>Plans à l'échelle et prix ferme sous deux semaines. Le dessin est gratuit ; il reste chez nous si le projet ne se fait pas, c'est de bonne guerre.</li>
+        <li><b>La fabrication à l'atelier</b>Six à dix semaines selon la saison et l'essence. Vous pouvez passer voir votre meuble en cours — les clients qui le font ne le regrettent jamais.</li>
+        <li><b>La pose, par ceux qui ont fabriqué</b>Pas de sous-traitance : celui qui a usiné vos caissons est celui qui les cale au millimètre chez vous.</li>
+      </ul>
+    </div>
+    <div class="avis-bloc reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>« La bibliothèque épouse un mur qui penche de trois centimètres. On ne le voit pas — c'est exactement ça, leur métier. »</blockquote>
+      <p class="qui">Hélène R. — Troyes, agencement d'un salon</p>
+      <p class="autres">Note Google : <b>4,9/5</b> sur 31 avis. Les clients citent le plus souvent : la tenue des délais annoncés, la propreté des chantiers, et le dessin d'étude « qui aide vraiment à se décider ».</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="kicker">Contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Décrivez la pièce, l'usage, et si vous l'avez, votre enveloppe — même approximative : elle oriente le dessin bien mieux qu'elle ne le limite. Réponse sous 48 h, visite sous quinzaine.</p>
+      <div class="info-lines">
+        <div><span class="k">Tél.</span><a href="tel:+33325000000">03 25 00 00 00</a></div>
+        <div><span class="k">Écrire</span><a href="mailto:atelier@atelier-vasseur.fr">atelier@atelier-vasseur.fr</a></div>
+        <div><span class="k">Atelier</span><span style="color:rgba(251,249,244,.72)">ZI de Torvilliers — sur rendez-vous, le café est compris</span></div>
+      </div>
+    </div>
+    <form class="reveal" id="projetForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="nom">Votre nom</label>
+          <input type="text" id="nom" name="nom" placeholder="Claire Fontaine" required>
+        </div>
+        <div class="field">
+          <label for="tel">Téléphone ou e-mail</label>
+          <input type="text" id="tel" name="contact" placeholder="06 00 00 00 00" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="type">Type de projet</label>
+          <select id="type" name="type">
+            <option>Cuisine</option>
+            <option>Bibliothèque / meuble intégré</option>
+            <option>Dressing</option>
+            <option>Escalier / porte / parquet</option>
+            <option>Restauration de meuble</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="budget">Enveloppe envisagée (optionnel)</label>
+          <input type="text" id="budget" name="budget" placeholder="Ex. : 4 000 – 6 000 €">
+        </div>
+      </div>
+      <div class="field">
+        <label for="msg">Votre projet en quelques mots</label>
+        <textarea id="msg" name="message" placeholder="Ex. : un mur de 3,20 m à habiller en bibliothèque, avec un bureau intégré si possible…"></textarea>
+      </div>
+      <button type="submit" class="btn">Demander une visite</button>
+      <p class="note">Réponse sous 48 h ouvrées. Le dessin d'étude est gratuit.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="sep"></div>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand"><span class="nom">Atelier Vasseur</span></a>
+        <p style="max-width:300px;margin-top:10px">Menuiserie et agencement sur mesure à Troyes, depuis 2011. Chêne, noyer, frêne — dessinés, fabriqués et posés par l'atelier.</p>
+      </div>
+      <div>
+        <p style="font-weight:600;color:var(--creme);margin-bottom:10px">Voir</p>
+        <p><a href="#realisations">Réalisations</a></p>
+        <p><a href="#savoir-faire">Savoir-faire</a></p>
+        <p><a href="#atelier">L'atelier</a></p>
+      </div>
+      <div>
+        <p style="font-weight:600;color:var(--creme);margin-bottom:10px">Venir</p>
+        <p><a href="tel:+33325000000">03 25 00 00 00</a></p>
+        <p><a href="mailto:atelier@atelier-vasseur.fr">atelier@atelier-vasseur.fr</a></p>
+        <p>ZI de Torvilliers — sur rendez-vous</p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Atelier Vasseur — Démonstration : entreprise fictive, savoir-faire réel</span>
+      <span>Site réalisé par <a href="https://studio-auvent.fr" style="color:var(--noyer-clair)">Studio Auvent</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open?'true':'false');
+});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// formulaire de démonstration
+document.getElementById('projetForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  e.target.innerHTML='<p style="text-align:center;padding:40px 10px;font-weight:600">Message bien reçu — réponse sous 48 h, promis.</p>';
+});
+</script>
+</body>
+</html>
